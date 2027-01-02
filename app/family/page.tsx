@@ -14,6 +14,8 @@ export const metadata: Metadata = {
 const LABEL =
   "font-mono text-[0.65rem] tracking-[0.35em] text-red-700 uppercase md:text-xs dark:text-red-500";
 const SMALL_LABEL = "font-mono text-[0.6rem] tracking-[0.28em] text-foreground/40 uppercase";
+const LEAD_LABEL =
+  "font-mono text-[0.65rem] tracking-[0.28em] text-foreground/40 uppercase md:text-xs";
 const PRIMARY =
   "rounded-lg bg-foreground px-6 py-3 text-xs tracking-widest text-background uppercase transition-colors hover:bg-foreground/80";
 const SECONDARY =
@@ -23,15 +25,15 @@ const SECONDARY =
 function Identity({ person, lead = false }: { person: Executive; lead?: boolean }) {
   return (
     <div>
-      <h3 className={`font-bold tracking-tight ${lead ? "text-3xl md:text-5xl" : "text-lg md:text-2xl"}`}>
+      <h3 className={`font-bold tracking-tight ${lead ? "text-4xl md:text-6xl xl:text-7xl" : "text-lg md:text-2xl"}`}>
         {person.name}
       </h3>
       <p
-        className={`mt-2 font-mono text-[0.65rem] tracking-[0.12em] text-red-700 uppercase dark:text-red-500 ${lead ? "md:text-xs" : ""}`}
+        className={`font-mono tracking-[0.12em] text-red-700 uppercase dark:text-red-500 ${lead ? "mt-4 text-xs md:mt-5 md:text-base" : "mt-2 text-[0.65rem]"}`}
       >
         {person.title}
       </p>
-      <p className={`mt-1.5 ${SMALL_LABEL}`}>{person.area}</p>
+      <p className={`mt-1.5 ${lead ? LEAD_LABEL : SMALL_LABEL}`}>{person.area}</p>
     </div>
   );
 }
@@ -64,14 +66,14 @@ export default function FamilyPage() {
               Executive Team
             </h2>
 
-            <div className="mt-8 grid gap-6 rounded-lg border border-foreground/15 p-5 md:mt-10 md:grid-cols-2 md:gap-14 md:p-8">
+            <div className="mt-8 grid gap-8 rounded-lg border border-foreground/15 px-5 py-8 md:mt-10 md:grid-cols-[1.25fr_1fr] md:gap-14 md:px-10 md:py-16">
               <Identity person={lead} lead />
               <div>
-                <p className={SMALL_LABEL}>Responsibilities</p>
-                <p className="mt-2 text-[clamp(1.1rem,2vw,1.5rem)] leading-[1.35] font-medium text-balance">
+                <p className={LEAD_LABEL}>Responsibilities</p>
+                <p className="mt-3 text-[clamp(1.35rem,2.5vw,2rem)] leading-[1.25] font-medium text-balance">
                   {lead.responsibilities}
                 </p>
-                <p className="mt-4 text-xs leading-relaxed text-foreground/65 md:text-sm">
+                <p className="mt-5 text-sm leading-relaxed text-foreground/65 md:text-base">
                   Reports directly to {lead.reportsTo}.
                 </p>
               </div>
